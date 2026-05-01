@@ -1,0 +1,1075 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Introduction to History</title>
+    <!-- KaTeX CSS + JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true},{left: '$', right: '$', display: false},{left: '\\(', right: '\\)', display: false},{left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a1f1a;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide {
+            position: relative;
+            max-width: 1100px;
+            width: 100%;
+            background: linear-gradient(145deg, #0e2a22 0%, #0a231c 100%);
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            padding: 32px 38px 50px 38px;
+            margin-bottom: 40px;
+            border: 1px solid #2a5a4a;
+            color: #ffffff;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .slide:last-child {
+            margin-bottom: 0;
+        }
+
+        .slide::before {
+            content: "QELEME EXAMS";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
+            font-family: 'Segoe UI', 'Georgia', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: rgba(91, 192, 168, 0.12);
+            pointer-events: none;
+            z-index: 10000;
+            white-space: nowrap;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: none;
+            width: 100%;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide * {
+            z-index: auto !important;
+        }
+
+        .slide :not(.slide::before) {
+            z-index: auto;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide .col, .slide .math-block, .slide .callout, .slide .image-figure, .slide .two-columns {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.6rem;
+            color: rgba(155, 199, 187, 0.55);
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f5d742;
+            margin-bottom: 10px;
+            border-left: 5px solid #5bc0a8;
+            padding-left: 20px;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #f5d742;
+            margin-bottom: 22px;
+            padding-left: 26px;
+            border-bottom: 1px solid #2a5a4a;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #f5d742;
+            margin: 18px 0 12px 0;
+            border-left: 3px solid #5bc0a8;
+            padding-left: 14px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f5e29e;
+            margin: 10px 0 6px 0;
+        }
+
+        p, li, .bullet-list li, .compact-list li, .callout, .math-block, .image-caption, .col p, .col li, td, th {
+            color: #ffffff;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .math-block .katex, .math-block .katex * {
+            color: #ffffff;
+        }
+
+        .highlight {
+            background: #1a4036;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: inline-block;
+            color: #ffffff;
+        }
+
+        .blue-highlight {
+            color: #6bc8ff !important;
+            font-weight: 600;
+        }
+
+        .red-highlight {
+            color: #ff8a7a !important;
+            font-weight: 600;
+        }
+
+        .orange-highlight {
+            color: #ffb347 !important;
+            font-weight: 600;
+        }
+
+        strong.blue-highlight, b.blue-highlight {
+            color: #6bc8ff !important;
+        }
+        strong.red-highlight, b.red-highlight {
+            color: #ff8a7a !important;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 8px 0 14px 0;
+            padding-left: 0;
+        }
+        .bullet-list li {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 22px;
+        }
+        .bullet-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #5bc0a8;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .compact-list {
+            list-style: none;
+            margin: 6px 0 10px 0;
+            padding-left: 0;
+        }
+        .compact-list li {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .compact-list li::before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+            color: #7acfb8;
+            font-size: 0.95rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin: 14px 0;
+        }
+        .col {
+            background: #0f2c23;
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid #2a5a4a;
+        }
+        .col .bullet-list li::before {
+            color: #5bc0a8;
+        }
+
+        .math-block {
+            background: #0a241d;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 14px 0;
+            border-left: 5px solid #5bc0a8;
+            overflow-x: auto;
+            font-size: 1rem;
+        }
+        .math-block .katex {
+            font-size: 1.05em;
+        }
+
+        .callout {
+            background: #0e2a22;
+            border-left: 5px solid #5bc0a8;
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            font-size: 1rem;
+        }
+
+        .image-figure {
+            margin: 16px 0;
+            text-align: center;
+        }
+        .image-figure img {
+            max-width: 75%;
+            height: auto;
+            max-height: 210px;
+            border-radius: 12px;
+            border: 1px solid #3a7a64;
+            background: #0a241d;
+            object-fit: contain;
+        }
+        .image-caption {
+            font-size: 0.75rem;
+            color: #9bc7bb;
+            margin-top: 5px;
+        }
+        .image-placeholder-note {
+            background: #0a241d;
+            border-radius: 12px;
+            padding: 10px 16px;
+            text-align: center;
+            margin: 12px 0;
+            border: 1px dashed #5bc0a8;
+            color: #9bc7bb;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f2c23;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #2a5a4a;
+            padding: 8px 10px;
+            text-align: center;
+            color: #ffffff;
+        }
+        th {
+            background: #1a4036;
+            color: #f5d742;
+        }
+
+        .inline-arrow {
+            font-weight: 500;
+            color: #8bcbae;
+            margin: 0 2px;
+        }
+
+        @media (max-width: 750px) {
+            .slide { padding: 24px 22px 50px 22px; }
+            .two-columns { grid-template-columns: 1fr; gap: 16px; }
+            .slide-title { font-size: 1.9rem; }
+            .image-figure img { max-width: 85%; max-height: 180px; }
+            .slide::before { font-size: 2rem; letter-spacing: 4px; opacity: 0.6; }
+            .slide-footer { font-size: 0.55rem; bottom: 8px; }
+            p, li, .bullet-list li { font-size: 1rem; }
+        }
+
+        /* PRINT STYLES - each slide stays on ONE page (no cutting) */
+       /* PRINT STYLES - each slide stays on ONE page (no cutting) */
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+    
+    html, body {
+        background: #0a231c;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        background: #0a231c;
+        padding: 0;
+    }
+    
+    .slide {
+        position: relative;
+        background: linear-gradient(145deg, #0e2a22 0%, #0a231c 100%);
+        border: none;  /* ← REMOVED BORDER FOR PRINT */
+        box-shadow: none;
+        margin: 0;
+        margin-bottom: 0;
+        padding: 0.35in 0.4in 0.55in 0.4in;
+        border-radius: 0;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: visible;
+        isolation: isolate;
+    }
+    
+    .slide:last-child {
+        page-break-after: auto;
+    }
+    
+   .slide::before {
+        content: "QELEME EXAMS";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-25deg);
+        font-size: 3rem;
+        font-weight: 800;
+        color: rgba(91, 192, 168, 0.08);  /* ← Changed from 0.25 to 0.08 (much lighter) */
+        white-space: nowrap;
+        letter-spacing: 6px;
+        z-index: 10000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .slide-footer {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        right: 0;
+        font-size: 0.55rem;
+        color: rgba(155, 199, 187, 0.6);
+        text-align: center;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        z-index: 1;
+    }
+    
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    
+    .image-figure img {
+        max-height: 180px;
+        max-width: 65%;
+    }
+    
+    .slide > * {
+        z-index: 1;
+        position: relative;
+    }
+
+    /* Prevent headings from being left alone at the bottom of a page */
+    h1, h2, h3, h4, .slide-title, .subhead {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+    }
+
+    /* Keep headings with at least 3 lines of following content */
+    h2, h3, .slide-title {
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Prevent callouts, tables, and columns from breaking */
+    .callout, .math-block, table, .two-columns, .col {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Ensure list items stay together when possible */
+    li {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* For long lists, allow breaks but keep minimum 3 items together */
+    ul, .bullet-list, .compact-list {
+        orphans: 3;
+        widows: 3;
+    }
+}
+
+        .katex { color: #ffffff; }
+        .katex .mord, .katex .mbin, .katex .mrel { color: #f0f9f5; }
+    </style>
+</head>
+<body>
+
+
+
+  <!-- Cover Page -->
+
+<div class="slide" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0a2a1f 0%, #071a12 100%); padding: 60px 40px;">
+    <div class="slide-footer" style="position: absolute; bottom: 20px; left: 0; right: 0;">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <!-- Logo Image -->
+    <div style="width: 120px; height: 120px; margin-bottom: 30px;">
+        <img src="Qeleme_Exams.png" alt="Qeleme Exams Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.4), 0 0 0 4px rgba(91,192,168,0.2);">
+    </div>
+    
+    <!-- App Name -->
+    <div style="margin-bottom: 20px;">
+        <span style="font-size: 1.2rem; font-weight: 500; color: #5bc0a8; letter-spacing: 4px; text-transform: uppercase;">Qeleme Exams</span>
+    </div>
+    
+    <!-- Main Title -->
+    <h1 style="font-size: 3.2rem; font-weight: 800; color: #f5d742; margin: 15px 0 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3); letter-spacing: -0.5px;">
+The History of Ethiopia<br> And the Horn    </h1>
+    
+    <div style="width: 80px; height: 3px; background: #5bc0a8; margin: 20px auto;"></div>
+    
+    <h2 style="font-size: 2rem; font-weight: 600; color: #ffffff; margin: 10px 0 25px 0; border-left: none; padding-left: 0;">
+        Chapter 1
+    </h2>
+    
+    <div style="background: rgba(91,192,168,0.15); padding: 12px 28px; border-radius: 50px; margin-bottom: 40px; border: 1px solid rgba(91,192,168,0.3);">
+        <span style="font-size: 1rem; color: #9bc7bb; letter-spacing: 1px;">Introduction to History</span>
+    </div>
+    
+	   <div style="margin-bottom: 25px;">
+        <span style="font-size: 0.85rem; color: #9bc7bb;">Instructor: <strong style="color: #f5d742;">Mr. Robel</strong></span>
+    </div>
+    <!-- Prepared by line -->
+    <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(91,192,168,0.3); width: 80%;">
+        <p style="font-size: 0.85rem; color: #9bc7bb; margin: 5px 0;">
+            <strong style="color: #f5d742;">Prepared by Qeleme Exams - Learn. Practice. Win</strong>
+        </p>
+        <p style="font-size: 0.75rem; color: #6a9e8e; margin-top: 10px;">
+             Interactive Learning Resource 
+        </p>
+    </div>
+    
+    <!-- Decorative dots -->
+    <div style="position: absolute; bottom: 80px; left: 20px; opacity: 0.3;">
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+    </div>
+    <div style="position: absolute; top: 80px; right: 20px; opacity: 0.3;">
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Contents</div>
+    
+    <div class="two-columns">
+        <div class="col">
+            <ul class="bullet-list" style="margin: 0;">
+                <li><span class="blue-highlight">1.1</span> The Nature and Uses of History
+                    <ul class="compact-list" style="margin-top: 4px; margin-bottom: 4px;">
+                        <li>Nature of History</li>
+       
+                        <li>Uses of History</li>
+                    </ul>
+                </li>
+                <li><span class="blue-highlight">1.2</span> Sources and Methods of Historical Study
+                    <ul class="compact-list" style="margin-top: 4px; margin-bottom: 4px;">
+                        <li>Primary Sources</li>
+                        <li>Secondary Sources</li>
+                        <li>Oral Data</li>
+                        <li>Evaluating Sources</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="col">
+            <ul class="bullet-list" style="margin: 0;">
+                <li><span class="blue-highlight">1.3</span> Historiography of Ethiopia and the Horn
+                    <ul class="compact-list" style="margin-top: 4px; margin-bottom: 4px;">
+                        <li>Sources of Historiography</li>
+                        <li>European Ethiopian Studies</li>
+                        <li>Early Ethiopian Writers</li>
+                        <li>Post-Liberation Writers</li>
+                        <li>The 1960s and Beyond</li>
+                    </ul>
+                </li>
+                <li><span class="blue-highlight">1.4</span> The Geographical Context
+                    <ul class="compact-list" style="margin-top: 4px; margin-bottom: 4px;">
+                        <li>Topography of the Region</li>
+                        <li>Principal Drainage Systems</li>
+                        <li>Three Environmental Zones</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">1.1. The Nature and Uses of History 
+</div>
+    <div class="subhead">Defining History, Its Purpose, and Value to Society</div>
+
+    <ul class="bullet-list">
+        <li>This unit introduces the <span class="blue-highlight">nature of history</span> and <span class="blue-highlight">historiography</span>, the diverse histories of <span class="orange-highlight">Ethiopia and the Horn</span>, and how interactions between societies throughout the region have shaped human history.</li>
+    </ul>
+
+    <h2>A. Nature of History</h2>
+    <ul class="bullet-list">
+        <li>The term <span class="blue-highlight">history</span> is derived from the <span class="red-highlight">Greek word <em>Istoria</em></span> → means <span class="orange-highlight">"inquiry"</span> or <span class="orange-highlight">"an account of one's inquiries"</span> (learning through investigation).</li>
+        <li>The first use of the term is attributed to the ancient Greek historian <span class="blue-highlight">Herodotus</span> (c. 484–425 B.C.) → often held to be the <span class="red-highlight">"father of history"</span>.</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="herd.png" alt="Portrait of Herodotus, the father of history" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Herodotus (c. 484–425 B.C.) → <span class="blue-highlight">"Father of History"</span></div>
+        <div class="image-placeholder-note" style="display:none;">[herodotus.png]</div>
+    </div>
+
+    <h2>Definition of History</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Ordinary usage:</span> History means all the things that have happened in the <span class="red-highlight">human past</span>.
+            <ul class="compact-list">
+                <li>The past signifies <span class="orange-highlight">events that have taken place</span> and the facts of the past kept in writing.</li>
+                <li>Distinction between <span class="red-highlight">what actually happened</span> in the past (exists independently of the historian) and the <span class="blue-highlight">accounts of the past</span> provided by historians → that is, "history".</li>
+            </ul>
+        </li>
+        <li><span class="blue-highlight">Academic definition:</span> History can be defined as an <span class="red-highlight">organized and systematic study of the past</span>.
+            <ul class="compact-list">
+                <li>Involves <span class="orange-highlight">discovery, collection, organization, and presentation</span> of information about past events.</li>
+                <li>What actually happened in the past is almost <span class="red-highlight">infinite</span> → historians <span class="blue-highlight">select topics and problems</span> to study.</li>
+                <li>Major concern of history → study of <span class="orange-highlight">human society and its interaction with the natural environment</span>.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>What Differentiates History from Other Disciplines?</h2>
+    <ul class="bullet-list">
+        <li>Other disciplines study the interaction between humans and their environment in the <span class="red-highlight">present state</span>.</li>
+        <li>History studies the interaction between humans and environment in the <span class="blue-highlight">past</span> within the framework of the continuous process of <span class="orange-highlight">change taking place in time</span>.</li>
+    </ul>
+
+    <h2>Periodization of History</h2>
+    <ul class="bullet-list">
+        <li>Because of the longevity of time, historians organize and divide the human past into <span class="blue-highlight">discrete periods</span> after identifying significant developments in <span class="orange-highlight">politics, society, economy, culture, environment</span>, etc.</li>
+        <li>Accordingly, history is <span class="blue-highlight">conventionally divided</span> into:
+            <ul class="compact-list">
+                <li><span class="red-highlight">Ancient history</span></li>
+                <li><span class="red-highlight">Medieval history</span></li>
+                <li><span class="red-highlight">Modern history</span></li>
+            </ul>
+        </li>
+        <li>This is called <span class="blue-highlight">periodization</span> in history → one of the <span class="red-highlight">key characteristics</span> of the discipline.</li>
+        <li>All aspects of human life (<span class="orange-highlight">social, cultural, economic, and political</span>) in the past have been changing from time to time → none were practiced exactly the same way in the lifetime of our ancestors.</li>
+        <li>Nevertheless, some things stay <span class="blue-highlight">more or less the same for long periods</span>, since few things ever change completely.</li>
+        <li>Therefore, history is about <span class="red-highlight">continuity</span> and <span class="blue-highlight">change</span>.</li>
+    </ul>
+	<br>
+    <h2>B. Uses of History</h2>
+    
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">History Helps Better Understand the Present</span>
+            <ul class="compact-list">
+                <li>History is the only significant <span class="red-highlight">storehouse of information</span> available for examining how people behaved and acted in the past.</li>
+                <li>People need to produce an account of their past because it is difficult to understand problems facing humanity and society today without <span class="orange-highlight">tracing their origins in the past</span>.</li>
+                <li>Knowledge of relevant historical background is essential for a <span class="blue-highlight">balanced and in-depth understanding</span> of many current world situations.</li>
+            </ul>
+        </li>
+        
+        <li><span class="blue-highlight">History Provides a Sense of Identity</span>
+            <ul class="compact-list">
+                <li>Knowledge of history is <span class="red-highlight">indispensable (essential)</span> to understand who we are and where we fit in the world.</li>
+                <li>As memory is to the individual, <span class="orange-highlight">history is to the society</span>.</li>
+                <li>An individual without memory finds great difficulty relating to others and taking intelligent decisions → a society without history would be in similar condition.</li>
+                <li>Only through sense of history do communities <span class="blue-highlight">define their identity, orient themselves, and understand their relationships</span> with the past and with other societies.</li>
+            </ul>
+        </li>
+        
+        <li><span class="blue-highlight">History Provides the Basic Background for Other Disciplines</span>
+            <ul class="compact-list">
+                <li>Historical knowledge is extremely valuable in the pursuit of other disciplines such as <span class="red-highlight">literature, art, philosophy, religion, sociology, political science, anthropology, economics</span>, etc.</li>
+            </ul>
+        </li>
+        
+        <li><span class="blue-highlight">History Teaches Critical Skills</span>
+            <ul class="compact-list">
+                <li>Studying history helps students develop key <span class="orange-highlight">research skills</span> → how to find and evaluate sources, make coherent arguments based on various kinds of evidence, and present clearly in writing.</li>
+                <li>These analytical and communication skills are highly usable in other academic pursuits.</li>
+                <li>Gaining skills in sorting through diverse interpretations is also essential to make <span class="blue-highlight">informed decisions in our day-to-day life</span>.</li>
+            </ul>
+        </li>
+        
+        <li><span class="blue-highlight">History Helps to Develop Tolerance and Open-Mindedness</span>
+            <ul class="compact-list">
+                <li>Most of us have a tendency to regard our own cultural practices, styles, and values as <span class="red-highlight">right and proper</span>.</li>
+                <li>Studying different societies in the past is like going to a foreign country → contributes to freeing ourselves from some of our inherent <span class="orange-highlight">cultural provincialism (narrow-mindedness)</span>.</li>
+                <li>By studying the past, students of history acquire <span class="blue-highlight">broad perspectives</span> that give them the range and flexibility required in many life situations.</li>
+            </ul>
+        </li>
+        
+        <li><span class="blue-highlight">History Supplies Endless Source of Fascination</span>
+            <ul class="compact-list">
+                <li>Exploring the ways people in distant ages constructed their lives involves a sense of <span class="red-highlight">beauty and excitement</span>, and ultimately another perspective on human life and society.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Why We Study History?</h2>
+    <ul class="bullet-list">
+        <li>History should be studied because it is <span class="blue-highlight">essential to the individual and the society</span>.</li>
+        <li>Only through studying history can we grasp <span class="red-highlight">how and why things change</span>.</li>
+        <li>Only through history can we understand what elements of a society <span class="orange-highlight">persist despite change</span>.</li>
+    </ul>
+
+    <div class="callout">
+        <span class="blue-highlight">★ Key Takeaway:</span> History is not just about the past → it is essential for understanding the present, building identity, developing critical skills, and preparing for the future.
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">1.2 Sources and Methods of Historical Study</div>
+    <div class="subhead">Types of Historical Evidence and Their Evaluation</div>
+
+    <ul class="bullet-list">
+        <li>Historians are <span class="red-highlight">not creative writers like novelists</span> → the work of historians must be supported by <span class="blue-highlight">evidence arising from sources</span>.</li>
+        <li>Sources are instruments that bring to life what appear to have been dead → <span class="orange-highlight">where there are no sources, there is no history</span>. Sources are key to the study and writing of history.</li>
+        <li>Historical sources are broadly classified into two types: <span class="blue-highlight">Primary</span> and <span class="red-highlight">Secondary</span>.</li>
+    </ul>
+
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">Primary Sources</h3>
+            <ul class="compact-list">
+                <li>Surviving traces of the past available to us in the present.</li>
+                <li><span class="blue-highlight">Original or first-hand</span> in proximity to the event (both in time and space).</li>
+                <li><span class="red-highlight">Examples:</span>
+                    <ul class="compact-list">
+                        <li>Manuscripts (handwritten materials)</li>
+                        <li>Diaries and letters</li>
+                        <li>Minutes, court records, administrative files</li>
+                        <li>Travel documents, photographs, maps</li>
+                        <li>Video and audiovisual materials</li>
+                        <li>Artifacts → coins, fossils, weapons, utensils, buildings</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3 style="color: #f5d742;">Secondary Sources</h3>
+            <ul class="compact-list">
+                <li><span class="red-highlight">Second-hand published accounts</span> about past events.</li>
+                <li>Written <span class="blue-highlight">long after the event</span> has occurred → provide interpretation of what happened, why, and how, often based on primary sources.</li>
+                <li>Give us what appear to be <span class="orange-highlight">finished accounts</span> of certain historical periods and phenomena.</li>
+                <li><span class="red-highlight">Examples:</span>
+                    <ul class="compact-list">
+                        <li>Articles and books</li>
+                        <li>Textbooks and biographies</li>
+                        <li>Published stories or movies about historical events</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>Oral Data as Historical Source</h2>
+    <ul class="bullet-list">
+        <li>Oral data constitutes another category of historical sources → <span class="blue-highlight">valuable for the study and documentation of non-literate societies</span>.</li>
+        <li>Can also be used to <span class="orange-highlight">fill missing gaps and corroborate written words</span>.</li>
+        <li><span class="blue-highlight">Oral Traditions</span> → people transmit information from one generation to another through folk songs and folk sayings (classified as <span class="red-highlight">Primary Source</span>).</li>
+        <li><span class="blue-highlight">Oral History</span> → people provide oral testimonies or personal recollections of lived experience (can be <span class="red-highlight">both Primary and Secondary Source</span>).
+            <ul class="compact-list">
+			Oral history can be either:
+                <li>Eye Witness → <span class="blue-highlight">Primary Source</span></li>
+                <li>Hearsay → <span class="red-highlight">Secondary Source</span></li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>How Can We Use the Sources of History?</h2>
+    <ul class="bullet-list">
+        <li>For the history of <span class="orange-highlight">Ethiopia and the Horn</span>, historians use a <span class="blue-highlight">combination of both sources</span>.</li>
+        <li>Whatever the source, the data should be subjected to <span class="red-highlight">critical evaluation</span> before used as evidence.</li>
+    </ul>
+
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">Evaluating Primary Sources</h3>
+            <ul class="compact-list">
+                <li>Must be verified for <span class="blue-highlight">originality and authenticity</span>.</li>
+                <li>Avoid <span class="red-highlight">forgery</span> (e.g., fake letters).</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3 style="color: #f5d742;">Evaluating Secondary Sources</h3>
+            <ul class="compact-list">
+                <li>Must be examined for the <span class="blue-highlight">reliability of their reconstructions</span>.</li>
+                <li>Check the <span class="orange-highlight">interpretation and bias</span> of the author.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="callout">
+        <span class="blue-highlight">★ Evaluating Oral Data:</span> Oral data may lose originality and authenticity due to <span class="red-highlight">distortion through time</span>. It should be <span class="orange-highlight">cross-checked with other sources</span> (such as written documents) to determine its veracity or authenticity.
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">1.3 Historiography of Ethiopia and the Horn</div>
+    <div class="subhead">Development of Historical Writing from Ancient Times to Modern Era</div>
+
+    <h2>What is Historiography?</h2>
+    <ul class="bullet-list">
+        <li>Historiography → the <span class="blue-highlight">"history of historical writing"</span> → how knowledge of the past (either recent or distant) is obtained and transmitted.</li>
+        <li>The organized study and narration of the past was introduced by <span class="red-highlight">ancient Greek historian Herodotus</span> and his successor <span class="red-highlight">Thucydides</span> (c.455-400 B.C.). Later developed by <span class="orange-highlight">Chinese figure of Han Dynasty, Sima Qian</span> (145-86 B.C.).</li>
+        <li>Despite such early historical traditions, history has emerged as an <span class="blue-highlight">academic discipline</span> in the <span class="red-highlight">second half of the Nineteenth century</span> → first started in Europe and subsequently developed in other parts of the world including US.</li>
+        <li>Among the pioneers in historical writing, German historian <span class="blue-highlight">Leopold Von Ranke</span> (1795-1886) was prominent in Europe. His greatest contribution to the specific study of the past is considered him as a <span class="red-highlight">"Father of Modern Historiography"</span>.</li>
+    </ul>
+	 <div class="image-figure">
+        <img src="th.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Historiography of Ethiopia and the Horn</h2>
+    <ul class="bullet-list">
+        <li>Changed <span class="orange-highlight">enormously</span> during the past hundred years.</li>
+        <li>In order to appreciate the <span class="blue-highlight">twentieth century historiography</span> of the region, it is necessary to examine <span class="red-highlight">earlier forms of historiography</span> (historical writing).</li>
+    </ul>
+
+    <h2>Sources of Historiography of Ethiopia and the Horn</h2>
+    
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">Early Written Sources</h3>
+            <ul class="compact-list">
+                <li><span class="blue-highlight">Periplus of the Erythrean Sea</span> → written in <span class="orange-highlight">first century A.D.</span> by unknown merchant.</li>
+                <li><span class="blue-highlight">The Christian Topography</span> → written by a Greek, <span class="orange-highlight">Cosmas Indicopleustes</span> in the sixth century A.D.</li>
+                <li><span class="blue-highlight">Inscription</span> dates back to the <span class="orange-highlight">seventh century A.D.</span> → found in Abba Gerima Monastery in Yeha.</li>
+                <li><span class="blue-highlight">Manuscript</span> discovered in Haiq Istifanos Monastery in Wolo dates back to the <span class="orange-highlight">thirteenth century A.D.</span> → contains the list of medieval kings and their history in brief.</li>
+                <li><span class="blue-highlight">Hagiography</span> of different <span class="red-highlight">Christian and Muslim saints</span>.</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3 style="color: #f5d742;">Chronicles & Travel Accounts</h3>
+            <ul class="compact-list">
+                <li><span class="blue-highlight">Ge'ez chronicles</span> → first appeared in the <span class="orange-highlight">fourteenth century</span> and continue (sometimes in Amharic) into the early twentieth century.</li>
+                <li><span class="blue-highlight">Arabic-speaking visitors</span> → like <span class="orange-highlight">al-Masudi</span> (10th c.) and <span class="orange-highlight">Ibn Battuta</span> (14th c.) described culture, language, and import-export trade in the main central region of east African coast.</li>
+                <li><span class="blue-highlight">Futuh al-Habasha</span> by <span class="orange-highlight">Shihab al-Din</span> → recorded the conflict between the Christian kingdom and Muslim principalities in the sixteenth century.</li>
+                <li><span class="blue-highlight">Al-Haymi</span> → who led a Yemeni delegation in <span class="orange-highlight">1647</span> to the court of Fasiledes (1632-1667).</li>
+                <li><span class="blue-highlight">Abba Bahrey's Ge'ez script</span> in <span class="orange-highlight">1593</span> → on the History of Oromo.</li>
+            </ul>
+        </div>
+    </div>
+
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Travelers' accounts</span> from early sixteenth century to late nineteenth century.
+            <ul class="compact-list">
+                <li><span class="orange-highlight">Francisco Alvarez</span> → wrote about <span class="red-highlight">"The Prester John"</span></li>
+                <li><span class="orange-highlight">James Bruce</span> → <span class="red-highlight">"Travel to discover the source of Nile"</span></li>
+            </ul>
+        </li>
+        <li><span class="blue-highlight">Missionary accounts</span></li>
+    </ul>
+
+    <h2>European Ethiopian Studies</h2>
+    <ul class="bullet-list">
+        <li>Ethiopian studies in Europe started by a German named <span class="blue-highlight">Hiob Ludolf (1624-1704)</span> in the <span class="orange-highlight">seventeenth century</span>.
+            <ul class="compact-list">
+                <li>He wrote <span class="red-highlight">Historia Aethiopica</span> ("A New History of Ethiopia")</li>
+                <li>He was strongly assisted by an Ethiopian monk <span class="orange-highlight">Abba Gorgorious (Abba Gregory)</span></li>
+            </ul>
+        </li>
+        <li>In the <span class="blue-highlight">nineteenth century</span>, <span class="orange-highlight">August Dillman</span> published two studies on ancient Ethiopian history. Compared to Ludolf, Dillman demonstrated <span class="red-highlight">all markers of objectivity</span> in his historical research endeavors.</li>
+    </ul>
+
+    <h2>Early Twentieth Century Ethiopian Writers</h2>
+    <ul class="bullet-list">
+        <li>The early twentieth century was a period that showed the emergence of <span class="blue-highlight">traditional Ethiopian writers</span> who criticized chronicles for their <span class="red-highlight">adulatory tone</span>.</li>
+        <li>These writers include: <span class="orange-highlight">Aleqa Taye Gebremariam, Aleqa Asme Giorgis, Debtera Fisseha-Giorgis Abyezgi</span>. Later joined by <span class="orange-highlight">Afework Gebre-Iyesus</span> and <span class="orange-highlight">Gebre-Hiwot Baykedagn</span>.
+            <ul class="compact-list">
+                <li><span class="blue-highlight">Taye and Fisseha</span> wrote books on the history of Ethiopia.</li>
+                <li><span class="blue-highlight">Asme</span> produced a similar work on the <span class="red-highlight">Oromo people</span>.</li>
+                <li><span class="blue-highlight">Afework</span> wrote the first Amharic novel, <span class="red-highlight">Tobiya</span>.</li>
+                <li><span class="blue-highlight">Gebre-Hiwot</span> has <span class="red-highlight">Atse Menilekna Ityopia</span> (Emperor Menilek and Ethiopia) and <span class="red-highlight">Mengistna Yehizb Astedader</span> (Government and Public Administration) to his name.</li>
+            </ul>
+        </li>
+        <li>The <span class="red-highlight">most prolific writer</span> of early twentieth century Ethiopia was, however, <span class="blue-highlight">Blatten Geta Hiruy Wolde-Selassie</span>.
+            <ul class="compact-list">
+                <li>Hiruy published <span class="orange-highlight">four major works</span> namely: <span class="red-highlight">Ethiopiana Metema</span> (Ethiopia and Metema), <span class="red-highlight">Wazema</span> (Eve), <span class="red-highlight">Yehiwot Tarik</span> (A Biographical Dictionary), and <span class="red-highlight">Yeityopia Tarik</span> (A History of Ethiopia).</li>
+            </ul>
+        </li>
+        <li>Unfortunately, the <span class="red-highlight">Italian occupation of Ethiopia</span> interrupted the early experiment in modern history writing and publications.</li>
+    </ul>
+
+    <h2>Post-Liberation Writers (After 1941)</h2>
+    <ul class="bullet-list">
+        <li>After liberation, <span class="blue-highlight">Tekle-Tsadik Mekuria</span> formed a bridge between writers in pre-1935 and Ethiopian professional historians who came after him.
+            <ul class="compact-list">
+                <li>Tekle-Tsadik has published about <span class="orange-highlight">eight historical works</span>. Tekle-Tsadik made <span class="red-highlight">better evaluation of his sources</span> than his predecessors.</li>
+            </ul>
+        </li>
+        <li>Another work of importance in this period is <span class="blue-highlight">Yilma Deressa's</span> <span class="red-highlight">Ye Ityopiya Tarik Be'asra Sidistegnaw Kifle Zemen</span> (A History of Ethiopia in the Sixteenth Century).
+            <ul class="compact-list">
+                <li>The book addresses the <span class="orange-highlight">Oromo population movement</span> and the <span class="orange-highlight">wars between the Christian kingdom and the Muslim sultanates</span> as its main subjects.</li>
+            </ul>
+        </li>
+        <li><span class="blue-highlight">Blatten Geta Mahteme-Selassie Wolde-Meskel</span> also contributed his share. Among others, he wrote <span class="red-highlight">Zikre Neger</span>. Zikre Neger is a <span class="orange-highlight">comprehensive account of Ethiopia's prewar land tenure systems and taxation</span>.</li>
+        <li><span class="blue-highlight">Gebre-Wold Engidawork</span> and <span class="blue-highlight">Dejazmach Kebede Tesema</span> were known writers of the period. Kebede wrote his memoir of the imperial period, published as <span class="red-highlight">Yetarik Mastawesha</span> in 1962 E.C.</li>
+    </ul>
+
+    <h2>The 1960s: Crucial Decade in Ethiopian Historiography</h2>
+    <ul class="bullet-list">
+        <li>The <span class="blue-highlight">1960s</span> was a crucial decade in the development of Ethiopian historiography because:
+            <ul class="compact-list">
+                <li>History emerged as an <span class="red-highlight">academic discipline</span></li>
+                <li>Historical studies became a <span class="red-highlight">full-time occupation</span></li>
+                <li>It began with the opening of the <span class="orange-highlight">Department of History in 1963</span> at the then Haile Sellassie I University (HSIU)</li>
+                <li>The production of <span class="orange-highlight">BA theses</span> began towards the end of the decade</li>
+                <li>The Department launched its <span class="orange-highlight">MA programs in 1979</span> and <span class="orange-highlight">PhD programs in 1990</span></li>
+            </ul>
+        </li>
+        <li>Later it was strengthened by the establishment of <span class="blue-highlight">Institute of Ethiopian Studies (IES)</span> in <span class="orange-highlight">1963</span>.
+            <ul class="compact-list">
+                <li><span class="red-highlight">Richard Pankhurst</span> became the director and the founding member of the Institution</li>
+                <li>Since its foundation, the IES has been publishing the <span class="red-highlight">Journal of Ethiopian Studies</span> for the dissemination of historical research</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Professionalization of History in the Horn and Africa</h2>
+    <ul class="bullet-list">
+        <li>The professionalization of history in other parts of the Horn is a <span class="blue-highlight">post-colonial phenomenon</span>.</li>
+        <li>Later in the Horn of Africa in particular and Africa in general → exploring their own past quickly emerged. It resulted in an <span class="red-highlight">urgent need to recast the historical record</span> and to recover evidences of many lost pre-colonial civilizations.</li>
+        <li>The <span class="blue-highlight">decolonization of African historiography</span> required new methodological approach (tools of investigation) to the study of the past → involved a critical use of <span class="orange-highlight">oral data</span> and tapping the percepts of ancillary disciplines like <span class="red-highlight">Archaeology, Anthropology, and Linguistics</span>.</li>
+        <li>The Euro-centric approach on African history resulted in the establishment of different professional organizations in many parts of the world.
+            <ul class="compact-list">
+                <li>Example: <span class="orange-highlight">School of Oriental and African Studies (SOAS)</span> in London and the <span class="orange-highlight">Department of History at the University Wisconsin-Madison</span>.</li>
+                <li>Francophone scholar has been as influential as Anglophone one's past.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="callout">
+        <span class="blue-highlight">★ Key Takeaway:</span> Ethiopian historiography evolved from ancient chronicles and oral traditions to a professional academic discipline in the 1960s, with contributions from Ethiopian scholars, European researchers, and ongoing decolonization of African historical methodology.
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">1.4 The Geographical Context</div>
+    <div class="subhead">Ethiopia and the Horn of Africa</div>
+ <div class="image-figure">
+        <img src="ha1.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+    <ul class="bullet-list">
+        <li>The term <span class="blue-highlight">"Ethiopia and the Horn"</span> refers to the part of Northeast Africa which now contains the countries of <span class="red-highlight">Djibouti, Eritrea, Ethiopia, and Somalia</span>.</li>
+        <li>The region consists chiefly of <span class="orange-highlight">Mountains uplifted through the formation of the Great Rift Valley</span> (earth crust running down from Syria to Mozambique).</li>
+    </ul>
+
+    <h2>Topography of the Region</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Massive highlands</span> (complex mountains)</li>
+        <li><span class="blue-highlight">Plateaus</span> divided by the Rift Valley</li>
+        <li><span class="blue-highlight">Lowlands</span>, semi-desert and desert</li>
+        <li><span class="blue-highlight">Tropical forest</span> along the periphery</li>
+        <li>People with <span class="orange-highlight">diverse socio-economic and political features</span> and great interaction through history</li>
+        <li>Connected with different parts of the world through the <span class="red-highlight">Red Sea, Gulf of Aden, and Indian Ocean</span></li>
+ <div class="image-figure">
+        <img src="tet.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>       
+	   <li>This region has also interconnected each other through its <span class="blue-highlight">cross-boundary drainage systems</span></li>
+        <li>Peoples across the region are remarkably diverse → they speak different languages, profess distinct religions, live in various dwellings, and engage in different economic activities</li>
+        <li>This region has been shaped by contacts with others through <span class="orange-highlight">commerce, migrations, wars, slavery, colonialism, and the waxing and waning of state systems</span></li>
+    </ul>
+	
+
+    <h2>Principal Drainage Systems</h2>
+	 <div class="image-figure">
+        <img src="rb.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>     
+    <ul class="bullet-list">
+        <li>One geographical factor that had profound impact on human history is <span class="blue-highlight">drainage system</span>. The region has <span class="red-highlight">five principal drainage systems</span>:</li>
+    </ul>
+
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">Drainage Systems</h3>
+            <ul class="compact-list">
+                <li><span class="blue-highlight">Nile River</span> → Lake Tana (Blue Nile) and Lake Victoria (White Nile) are its sources → links the region to the <span class="orange-highlight">Mediterranean Sea through Egypt</span>.</li>
+                <li><span class="blue-highlight">Gibe/Omo-Gojeb River</span> → links southern Ethiopia to semi-desert lowlands of <span class="orange-highlight">North Kenya</span>.</li>
+                <li><span class="blue-highlight">Genale/Juba-Shebele</span> → links eastern Ethiopian highlands to <span class="orange-highlight">Somalia and Indian Ocean</span>.</li>
+                <li><span class="blue-highlight">Awash River</span> → entirely confined to Ethiopia → links the cool rich highland of central Ethiopia with the hot, dry lowlands of <span class="orange-highlight">Danakil Depression</span>.</li>
+                <li><span class="blue-highlight">Ethiopian Rift Valley Lakes</span> → stretch from Lake Ziway in the north to Lake Turkana (Rudolf) in Kenya to the south.</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3 style="color: #f5d742;">Importance of Watersheds</h3>
+            <ul class="compact-list">
+                <li>Very important in the life and history of the peoples inhabiting the region.</li>
+                <li>Besides providing people with the <span class="orange-highlight">source of their livelihood</span> → the drainage systems facilitated the movement of peoples and goods across diverse environments.</li>
+                <li>Resulted in the exchange of <span class="blue-highlight">ideas, technology, knowledge, cultural expressions, and beliefs</span>.</li>
+            </ul>
+        </div>
+    </div>
+
+       <h2>Three Major Distinct Environmental Zones</h2>
+    
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">1. The Vast Eastern Lowland</h3>
+            <ul class="compact-list">
+                <li>Covers the narrow coastal strip of <span class="orange-highlight">northeastern Eritrea</span>, widens gradually and descends southwards to include much of lowland Eritrea, the Sahel, the Danakil Depression, the lower Awash valley, and the arid terrain in northeast of the Republic of Djibouti.</li>
+                <li>Extends to the <span class="orange-highlight">Ogaden</span>, the lower parts of Hararghe, Bale, Borana, Sidamo, and the whole territory of the Republic of Somalia.</li>
+                <li><span class="red-highlight">Hot and dry</span> → covered by shrub and bush as major vegetation.</li>
+                <li><span class="blue-highlight">Sparsely populated</span> and predominantly pastoral.</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3 style="color: #f5d742;">2. The Highland Massif</h3>
+            <ul class="compact-list">
+                <li>Starts from <span class="orange-highlight">northern Eritrea</span> and continues all the way to southern Ethiopia.</li>
+                <li>Consists of the <span class="orange-highlight">Arsi, Bale, and Hararghe plateaus</span> → <span class="red-highlight">densely populated</span>.</li>
+                <li>Divided between the western and eastern parts of this zone by the <span class="blue-highlight">Rift Valley</span>.</li>
+                <li>Major physiographic features → complex of <span class="orange-highlight">mountains, deep valleys, and extensive plateaus</span>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col" style="background: #0f2c23; border-radius: 20px; padding: 16px 18px; border: 1px solid #2a5a4a; margin: 14px 0;">
+        <h3 style="color: #f5d742;">3. The Western Lowlands</h3>
+        <ul class="compact-list">
+            <li>On the periphery of the plateau and on borderlands of the Sudan → stretching from north to south (west of highland massif).</li>
+            <li>Characterized by <span class="orange-highlight">thick forests</span> chiefly on the banks of the Nile and its tributaries.</li>
+            <li><span class="red-highlight">Hot lowland</span> but <span class="blue-highlight">green and fertile</span>.</li>
+        </ul>
+    </div>
+	
+    <h2>Conclusion: Linkages in the Horn</h2>
+    <ul class="bullet-list">
+        <li>The countries of the Horn of Africa are <span class="blue-highlight">linguistically and ethnically linked together</span>.</li>
+        <li>Population movements have caused a continuous process of <span class="red-highlight">interaction</span> → creating a very complex picture of settlement patterns.</li>
+        <li><span class="orange-highlight">Linguistic and cultural affinities</span> are therefore as important as ethnic origin in the grouping of the population.</li>
+    </ul>
+
+ 
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof renderMathInElement !== 'undefined') {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError: false
+            });
+        }
+    });
+</script>
+</body>
+</html>
